@@ -8,16 +8,16 @@
 import SwiftUI
 
 struct FrameworkImageWidget: View {
-    var image :String
-    var name :String
+    var framework :Framework
+
     var body: some View {
         VStack{
-                Image(image)
+            Image(framework.imageName)
                 .resizable()
                 .frame(width: 80,height: 80)
                 .aspectRatio(contentMode: .fit)
                 .cornerRadius(8)
-            Text( name)
+            Text( framework.name)
                 .font(.title2)
                 .fontWeight(.semibold)
                 .scaledToFit()
@@ -27,5 +27,5 @@ struct FrameworkImageWidget: View {
 }
 
 #Preview {
-    FrameworkImageWidget(image: "app-clip", name: "app clip")
+    FrameworkImageWidget(framework: MockData.sampleFramework)
 }

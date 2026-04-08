@@ -9,16 +9,18 @@ import SwiftUI
 
 struct FrameworkDetailUIView: View {
     let framework :Framework
-//    @Binding var isShowDetail:Bool
+    @State private var  isLearnMore = false
+
     var body: some View {
         VStack{
 //            XButtonUIView(isShowDetail: $isShowDetail)
             Spacer()
-            FrameworkImageWidget(image: framework.imageName, name: framework.name)
+            FrameworkImageWidget(framework: framework)
             Spacer().frame(height: 16)
             Text(framework.description).padding()
             Spacer()
             Button {
+                isLearnMore = true
             } label :{
                 Label("Learn More",systemImage: "info.circle")
             }
@@ -28,8 +30,10 @@ struct FrameworkDetailUIView: View {
             .controlSize(.extraLarge)
             .font(.title2)
             .bold()
-
-        }
+        }.sheet(isPresented: $isLearnMore, content:{
+            SafariView(url: (URL(string: framework.urlString ) ?? URL(string: "www.apple.com"))!)
+        } )
+//        fullscreencover kullanabilirdin sheet yerine 
     }
 }
 
